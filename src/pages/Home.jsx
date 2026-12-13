@@ -11,7 +11,8 @@ export default function Home() {
   const [query, setQuery] = useState('');
   const makes = [...new Set(listedCars.map((c) => c.make))].sort();
   const featured = newestFirst(listedCars.filter((c) => c.featured)).slice(0, 3);
-  const recent = newestFirst(listedCars).slice(0, 3);
+  // Cars already shown under Featured are not repeated here
+  const recent = newestFirst(listedCars.filter((c) => !featured.includes(c))).slice(0, 3);
 
   const search = (e) => {
     e.preventDefault();
@@ -51,10 +52,13 @@ export default function Home() {
       )}
 
       <section className="wrap section">
-        <h2>Recently added</h2>
-        {recent.length ? (
-          <div className="grid">{recent.map((c) => <CarCard key={c.id} car={c} />)}</div>
-        ) : <p>New cars are on the way. Message us and tell us what you need.</p>}
+        {recent.length > 0 && (
+          <>
+            <h2>Recently added</h2>
+            <div className="grid">{recent.map((c) => <CarCard key={c.id} car={c} />)}</div>
+          </>
+        )}
+        {listedCars.length === 0 && <p>New cars are on the way. Message us and tell us what you need.</p>}
         <p className="center"><Link className="btn" to="/cars-for-sale">Browse all available cars</Link></p>
       </section>
 

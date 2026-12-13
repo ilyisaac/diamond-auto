@@ -11,14 +11,14 @@ import { whatsappLink, carMessage } from '../data/whatsapp';
 export default function CarDetails() {
   const car = findCar(useParams().slug);
   const [active, setActive] = useState(0);
-  useEffect(() => setActive(0), [car?.id]);
+  useEffect(() => { setActive(0); }, [car?.id]);
   if (!car) return <NotFound />;
 
   const name = `${car.year} ${carName(car)}`;
   const gone = HIDDEN.includes(car.status);
   const label = gone ? (car.status === 'sold' ? 'Sold' : 'Unavailable') : car.status === 'reserved' ? 'Reserved' : 'Available';
   const rows = [['Year', car.year], ['Mileage', km(car.mileage)], ['Transmission', car.transmission],
-    ['Fuel type', car.fuel], ['Engine capacity', car.engine], ['Stock number', car.id]];
+    ['Fuel type', car.fuel], ['Engine capacity', car.engine], ['Stock number', car.id], ...(car.location ? [['Location', car.location]] : [])];
 
   return (
     <div className="wrap section">
@@ -40,7 +40,7 @@ export default function CarDetails() {
         <div className="summary">
           <span className={`status inline ${car.status}`}>{label}</span>
           <h1>{carName(car)}</h1>
-          <p className="price big">{money(car.price)}</p>
+          <p className="price big">{money(car.price)}{car.negotiable && <small> Negotiable</small>}</p>
           {gone ? (
             <>
               <p>This car is no longer available. We can ask the dealer about something similar.</p>

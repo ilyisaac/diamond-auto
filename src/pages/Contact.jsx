@@ -28,7 +28,7 @@ export default function Contact() {
             <div><dt>Direct calls</dt><dd><a href={`tel:${config.phoneNumber}`}>{config.phoneDisplay}</a></dd></div>
             {config.email && <div><dt>Email</dt><dd><a href={`mailto:${config.email}`}>{config.email}</a></dd></div>}
             <div><dt>Location</dt><dd>{config.location}</dd></div>
-            <div><dt>Hours</dt><dd>{config.hours}</dd></div>
+            {config.hours && <div><dt>Hours</dt><dd>{config.hours}</dd></div>}
           </dl>
         </div>
         <form onSubmit={send} className="enquiry">

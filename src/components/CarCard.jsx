@@ -11,7 +11,7 @@ export default function CarCard({ car }) {
       <span className={`status ${car.status}`}>{car.status === 'reserved' ? 'Reserved' : 'Available'}</span>
       <div className="card-body">
         <h3>{carName(car)}</h3>
-        <p className="price">{money(car.price)}</p>
+        <p className="price">{money(car.price)}{car.negotiable && <small> Negotiable</small>}</p>
         <ul className="specs">
           <li>{car.year}</li>
           <li>{km(car.mileage)}</li>

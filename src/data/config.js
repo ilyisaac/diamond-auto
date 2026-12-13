@@ -14,13 +14,13 @@ export const config = {
 
   // Replace these placeholders
   email: '',                        // e.g. 'sales@yourdomain.com' (hidden while empty)
-  location: 'Namibia (add your town)',
-  hours: 'Add your operating hours, e.g. Monday to Saturday, 8:00 to 17:00',
+  location: 'Namibia',
+  hours: '', // e.g. 'Monday to Saturday, 8:00 to 17:00' (hidden while empty)
 
   // Your live address once deployed, e.g. 'https://diamond-auto.vercel.app'
   // Used for Facebook/WhatsApp link previews. No "/" at the end.
-  siteUrl: '',
+  siteUrl: 'https://diamond-auto-nine.vercel.app',
 
   // Shows a "these are sample cars" notice. Set to false once your real cars are in.
-  showSampleNotice: true,
+  showSampleNotice: false,
 };
