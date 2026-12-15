@@ -48,4 +48,30 @@ export const cars = [
     featured: true,
     added: '2026-12-14',
   },
+
+{
+    id: 'car-008',
+    make: 'Volkswagen',
+    model: 'Golf 7 TSI',
+    year: 2014,
+    price: 99900,
+    negotiable: false,          // shows "Negotiable" next to the price
+    mileage: 120000,
+    transmission: 'Manual',
+    fuel: 'Petrol',
+    engine: 'N/A',
+    location: 'Windhoek',      // where the buyer can view it
+    images: [
+      '/cars/vw-golf-7-tsi-2014-side.jpg',
+      '/cars/vw-golf-7-tsi-2014-front.jpg',
+      '/cars/vw-golf-7-tsi-2014-seats.jpg',
+      '/cars/vw-golf-7-tsi-2014-interior.jpg',
+    ],
+    description: '2014 VW Golf 7 TSI MANUAL, 6 Speed Manual transmission, Aircon, Steering buttons',
+    status: 'available',
+    featured: true,
+    added: '2026-12-15',
+  },
+
+ 
 ];
