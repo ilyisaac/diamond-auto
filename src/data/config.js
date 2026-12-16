@@ -21,6 +21,9 @@ export const config = {
   // Used for Facebook/WhatsApp link previews. No "/" at the end.
   siteUrl: 'https://diamond-auto-nine.vercel.app',
 
+  // Where the /admin page saves your cars (your GitHub repository)
+  github: { owner: 'ilyisaac', repo: 'diamond-auto', branch: 'main' },
+
   // Shows a "these are sample cars" notice. Set to false once your real cars are in.
   showSampleNotice: false,
 };

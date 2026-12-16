@@ -1,0 +1,47 @@
+[
+  {
+    "id": "car-007",
+    "make": "Audi",
+    "model": "S7",
+    "year": 2017,
+    "price": 285000,
+    "negotiable": true,
+    "mileage": 129000,
+    "transmission": "Automatic",
+    "fuel": "Petrol",
+    "engine": "4.0L V8 biturbo",
+    "location": "Windhoek",
+    "images": [
+      "/cars/audi-s7-2017-side.jpg",
+      "/cars/audi-s7-2017-front.jpg",
+      "/cars/audi-s7-2017-interior.jpg"
+    ],
+    "description": "Local 2017 Audi S7 with a V8 biturbo engine and automatic transmission. Black exterior, light leather seats. Price is negotiable.",
+    "status": "available",
+    "featured": true,
+    "added": "2026-12-14"
+  },
+  {
+    "id": "car-008",
+    "make": "Volkswagen",
+    "model": "Golf 7 TSI",
+    "year": 2014,
+    "price": 99900,
+    "negotiable": false,
+    "mileage": 120000,
+    "transmission": "Manual",
+    "fuel": "Petrol",
+    "engine": "",
+    "location": "Windhoek",
+    "images": [
+      "/cars/vw-golf-7-tsi-2014-side.jpg",
+      "/cars/vw-golf-7-tsi-2014-front.jpg",
+      "/cars/vw-golf-7-tsi-2014-seats.jpg",
+      "/cars/vw-golf-7-tsi-2014-interior.jpg"
+    ],
+    "description": "2014 VW Golf 7 TSI MANUAL, 6 Speed Manual transmission, Aircon, Steering buttons",
+    "status": "available",
+    "featured": true,
+    "added": "2026-12-15"
+  }
+]

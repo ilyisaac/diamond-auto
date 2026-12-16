@@ -6,29 +6,36 @@
 3. Type `npm install` (first time only), then `npm run dev`.
 4. Open the address it shows, usually http://localhost:5173
 
-## Add a car
-1. Copy the photos into `public/cars/`. Use simple names: `hilux-2019-1.jpg` (no spaces).
-2. Open `src/data/cars.js` in Notepad or VS Code.
-3. Copy one block from `{` to `},` and paste it at the top of the list.
-4. Give it a NEW `id` (car-007, car-008 ...) and change the details.
-5. List the photos: `images: ['/cars/hilux-2019-1.jpg', '/cars/hilux-2019-2.jpg'],`
-6. Set `added` to today's date. Save.
-7. Run `npm run check`. It tells you about mistakes and missing photos.
+## Manage cars from your phone or computer (recommended)
+Open `https://YOUR-SITE.vercel.app/admin`.
 
-Photo tips: landscape shots look best. Keep each under about 300 KB (squoosh.app does this free).
-Capital letters matter: `Hilux.JPG` and `hilux.jpg` are different files once online.
+**First time only** (about 3 minutes): the page shows how to create a GitHub token. Choose only the
+`diamond-auto` repository and give it "Contents: Read and write". Paste the token and press Connect.
+It is saved in that browser only. Do this once on each device you use.
 
-## Change a price, description or specification
-Edit that car in `cars.js` and save. Prices are plain numbers: `price: 275000,`
+Then:
+- **Add a car:** Add a car, choose the photos, fill in the form, Publish.
+- **Edit a car:** Edit, change anything, add or remove photos, move the main photo first, Publish.
+- **Sold or reserved:** change the Status box on the car. Sold cars leave the lists.
+- **Delete:** removes the car and its photos. Prefer "Sold" so old links still work.
 
-## Change photos
-Put the new files in `public/cars/` and update the `images` list. The first one is the main photo.
-Use new filenames when replacing, so visitors do not see the old cached picture.
+Every Publish saves to GitHub and Vercel updates the site about a minute later.
+Photos are shrunk automatically.
+
+If you also edit in VS Code, press **Sync Changes** (pull) before you start, so you have the cars
+added from the admin page.
+
+## Edit cars by hand (VS Code)
+Cars live in `src/data/cars.json`. Photos go in `public/cars/`.
+1. Copy a car block from `{` to `},`, paste it, and change the details and a NEW `id`.
+2. Keep the double quotes, and no comma after the last item.
+3. Run `npm run check` to catch mistakes.
+
+## Change a price, description or photos
+Use the admin page, or edit that car in `cars.json`. Prices are plain numbers: `"price": 275000,`
 
 ## Mark a car as sold
-Change `status: 'available'` to `status: 'sold'`. It leaves the lists, and anyone opening its old
-link sees that it is sold. Use `'reserved'` while a buyer is finalising.
-You can also delete the whole block, but then old links show "Page not found".
+Admin page: set Status to Sold. By hand: `"status": "sold"`.
 
 ## Change business details
 Edit `src/data/config.js`: numbers, email, location, hours, web address.
@@ -61,11 +68,13 @@ diamond-auto/
     share.jpg        link preview picture
   src/
     data/
-      cars.js        YOUR CARS
+      cars.json      YOUR CARS (the admin page edits this)
+      cars.js        reads cars.json
       config.js      YOUR BUSINESS DETAILS
       helpers.js, inventory.js, whatsapp.js
     components/      header/footer, car card, photo, page titles
-    pages/           Home, Inventory, CarDetails, Contact, NotFound
+    pages/           Home, Inventory, CarDetails, Contact, Admin, NotFound
+    admin/           GitHub saving and photo shrinking for the admin page
     main.jsx         page addresses
     style.css        colours and layout
   scripts/           mistake checker and link-preview pages
@@ -73,5 +82,5 @@ diamond-auto/
 ```
 
 ## Later
-Cars are read through `src/data/inventory.js`, so a database or admin screen can replace
-`cars.js` later (the link-preview script would need the same change).
+Cars are read through `src/data/inventory.js`, so a database can replace
+`cars.json` later (the link-preview script would need the same change).

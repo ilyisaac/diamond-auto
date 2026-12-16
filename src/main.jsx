@@ -8,6 +8,7 @@ import Home from './pages/Home';
 import Inventory from './pages/Inventory';
 import CarDetails from './pages/CarDetails';
 import Contact from './pages/Contact';
+import Admin from './pages/Admin';
 import NotFound from './pages/NotFound';
 
 createRoot(document.getElementById('root')).render(
@@ -19,6 +20,7 @@ createRoot(document.getElementById('root')).render(
           <Route path="cars-for-sale" element={<Inventory />} />
           <Route path="vehicles/:slug" element={<CarDetails />} />
           <Route path="contact" element={<Contact />} />
+          <Route path="admin" element={<Admin />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>

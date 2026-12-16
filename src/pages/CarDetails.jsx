@@ -18,7 +18,7 @@ export default function CarDetails() {
   const gone = HIDDEN.includes(car.status);
   const label = gone ? (car.status === 'sold' ? 'Sold' : 'Unavailable') : car.status === 'reserved' ? 'Reserved' : 'Available';
   const rows = [['Year', car.year], ['Mileage', km(car.mileage)], ['Transmission', car.transmission],
-    ['Fuel type', car.fuel], ['Engine capacity', car.engine], ['Stock number', car.id], ...(car.location ? [['Location', car.location]] : [])];
+    ['Fuel type', car.fuel], ...(car.engine ? [['Engine capacity', car.engine]] : []), ['Stock number', car.id], ...(car.location ? [['Location', car.location]] : [])];
 
   return (
     <div className="wrap section">

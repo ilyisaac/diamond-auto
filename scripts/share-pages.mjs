@@ -1,10 +1,10 @@
 // Facebook and WhatsApp do not run JavaScript, so after building we create
 // one small HTML page per car with its own title, price and photo.
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
-import { cars } from '../src/data/cars.js';
 import { config } from '../src/data/config.js';
 import { carName, slugOf, money, km, HIDDEN } from '../src/data/helpers.js';
 
+const cars = JSON.parse(readFileSync('src/data/cars.json', 'utf8'));
 const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 const site = config.siteUrl.replace(/\/$/, '') || (vercel ? `https://${vercel}` : '');
 const template = readFileSync('dist/index.html', 'utf8');
@@ -28,7 +28,7 @@ for (const c of cars) {
   const sold = HIDDEN.includes(c.status);
   const image = c.images[0] && existsSync(`public${c.images[0]}`) ? c.images[0] : '/share.jpg';
   page(`/vehicles/${slugOf(c)}`, `${sold ? 'No longer available: ' : ''}${c.year} ${carName(c)} for ${money(c.price)}`,
-    `${km(c.mileage)}, ${c.transmission}, ${c.fuel}, ${c.engine}. Enquire on WhatsApp.`, image);
+    [km(c.mileage), c.transmission, c.fuel, c.engine].filter(Boolean).join(', ') + '. Enquire on WhatsApp.', image);
 }
 page('/cars-for-sale', 'Cars for sale', 'Used cars for sale in Namibia.', '/share.jpg');
 page('/contact', 'Contact us', 'Contact us by WhatsApp or phone.', '/share.jpg');
