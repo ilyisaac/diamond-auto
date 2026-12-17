@@ -1,5 +1,28 @@
 [
   {
+    "id": "car-009",
+    "make": "Toyota",
+    "model": "Land Cruiser 4.0",
+    "year": 2014,
+    "price": 385000,
+    "negotiable": true,
+    "mileage": 210000,
+    "transmission": "Manual",
+    "fuel": "Petrol",
+    "engine": "V6 Petrol",
+    "location": "Windhoek",
+    "images": [
+      "/cars/toyota-land-cruiser-4-0-2014-mxqslqfh1.jpg",
+      "/cars/toyota-land-cruiser-4-0-2014-mxqslqfh2.jpg",
+      "/cars/toyota-land-cruiser-4-0-2014-mxqslqfh3.jpg",
+      "/cars/toyota-land-cruiser-4-0-2014-mxqslqfh4.jpg"
+    ],
+    "description": "2014 Toyota Land Cruiser 4.0 V6 Petrol \n210 km\nManual transmission \n-Aircon",
+    "status": "available",
+    "featured": true,
+    "added": "2026-12-17"
+  },
+  {
     "id": "car-007",
     "make": "Audi",
     "model": "S7",
