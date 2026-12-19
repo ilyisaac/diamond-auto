@@ -1,5 +1,28 @@
 [
   {
+    "id": "car-010",
+    "make": "Toyota",
+    "model": "Wish DS 7 seater",
+    "year": 2018,
+    "price": 118000,
+    "negotiable": true,
+    "mileage": 91000,
+    "transmission": "Automatic",
+    "fuel": "Petrol",
+    "engine": "",
+    "location": "Windhoek",
+    "images": [
+      "/cars/toyota-wish-ds-7-seater-2018-mxudxykx1.jpg",
+      "/cars/toyota-wish-ds-7-seater-2018-mxudxykx2.jpg",
+      "/cars/toyota-wish-ds-7-seater-2018-mxudxykx3.jpg",
+      "/cars/toyota-wish-ds-7-seater-2018-mxudxykx4.jpg"
+    ],
+    "description": "Toyota Wish DS 7 seater\n91 km\nAutomatic transmission \n-Aircon \n-Roadworthy and police clearance done \nN$118 000\nWindhoek 📌",
+    "status": "available",
+    "featured": true,
+    "added": "2026-12-19"
+  },
+  {
     "id": "car-009",
     "make": "Toyota",
     "model": "Land Cruiser 4.0",
